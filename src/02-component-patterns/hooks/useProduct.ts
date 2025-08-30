@@ -1,9 +1,35 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import type { onChangeArgs, Product } from '../interfaces/IProducts';
 
-export const useProduct = () => {
-  const [count, setCount] = React.useState(0);
+interface UseProductArgs {
+  product: Product;
+  onChange?: (args: onChangeArgs) => void;
+  value?: number;
+}
+
+export const useProduct = ({
+  product,
+  onChange,
+  value = 0,
+}: UseProductArgs) => {
+  const [count, setCount] = React.useState(value);
+  const isControlled = useRef(!!onChange);
   const increaseBy = (value: number) => {
-    setCount((prevCount) => Math.max(prevCount + value, 0));
+    if (isControlled.current) {
+      console.log(value);
+      return onChange?.({ count: value, product });
+    }
+
+    const newValue = Math.max(count + value, 0);
+    setCount(newValue);
+    onChange?.({
+      product,
+      count: newValue,
+    });
   };
+
+  useEffect(() => {
+    setCount(value);
+  }, [value]);
   return { count, increaseBy };
 };
