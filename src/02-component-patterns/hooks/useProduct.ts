@@ -1,26 +1,28 @@
 import React, { useEffect, useRef } from 'react';
 import type { onChangeArgs, Product } from '../interfaces/IProducts';
+import type { InitialValues } from '../interfaces/IInitialValues';
 
 interface UseProductArgs {
   product: Product;
   onChange?: (args: onChangeArgs) => void;
   value?: number;
+  initialValues?: InitialValues;
 }
 
 export const useProduct = ({
   product,
   onChange,
   value = 0,
+  initialValues,
 }: UseProductArgs) => {
-  const [count, setCount] = React.useState(value);
-  const isControlled = useRef(!!onChange);
+  const [count, setCount] = React.useState<number>(
+    initialValues?.count || value
+  );
+  const isMounted = useRef(false);
   const increaseBy = (value: number) => {
-    if (isControlled.current) {
-      console.log(value);
-      return onChange?.({ count: value, product });
-    }
-
+    const { maxCount } = initialValues || {};
     const newValue = Math.max(count + value, 0);
+    if (maxCount && newValue > maxCount) return;
     setCount(newValue);
     onChange?.({
       product,
@@ -28,8 +30,23 @@ export const useProduct = ({
     });
   };
 
+  const reset = () => {
+    setCount(initialValues?.count || value);
+  };
   useEffect(() => {
+    if (!isMounted.current) return;
     setCount(value);
   }, [value]);
-  return { count, increaseBy };
+
+  useEffect(() => {
+    isMounted.current = true;
+  }, []);
+  return {
+    count,
+    increaseBy,
+    isMaxCountReached:
+      !!initialValues?.maxCount && count === initialValues.maxCount,
+    maxCount: initialValues?.maxCount,
+    reset,
+  };
 };
