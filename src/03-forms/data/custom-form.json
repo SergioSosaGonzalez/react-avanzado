@@ -1,0 +1,67 @@
+[
+  {
+    "type": "input",
+    "name": "firstName",
+    "placeholder": "First name",
+    "label": "First name",
+    "value": "dd",
+    "validations": [
+      {
+        "type": "required",
+        "message": "First name is required"
+      },
+      {
+        "type": "min",
+        "message": "First name must be at least 2 characters long",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "type": "input",
+    "name": "lastName",
+    "placeholder": "Last name",
+    "label": "Last name",
+    "value": "",
+    "validations": [
+      {
+        "type": "required",
+        "message": "Last name is required"
+      }
+    ]
+  },
+  {
+    "type": "input",
+    "name": "email",
+    "placeholder": "Email",
+    "label": "Email",
+    "value": "",
+    "validations": [
+      {
+        "type": "required",
+        "message": "Email is required"
+      },
+      {
+        "type": "email",
+        "message": "Invalid email address"
+      }
+    ]
+  },
+  {
+    "type": "select",
+    "name": "favoriteGame",
+    "label": "Favorite Game",
+    "value": "",
+    "validations": [
+      {
+        "type": "required",
+        "message": "Favorite game is required"
+      }
+    ],
+    "options": [
+      { "id": 1, "value": "Super smash" },
+      { "id": 2, "value": "Halo" },
+      { "id": 3, "value": "Pac Man" }
+    ]
+  }
+]
